@@ -1,0 +1,1327 @@
+[
+  {
+    "type": "function",
+    "keyword": "Examples",
+    "tree": "",
+    "description": "Produce a single row containing the sum of the amount column:\nProduce one row per unique region, containing the sum of amount for each group:\nReturn only the regions that have a sum of amount higher than 100:\nReturn the number of unique values in the region column:\nReturn two values, the total sum of amount and the sum of amount minus columns where the region is north using the FILTER clause :\nReturns a list of all regions in order of the amount column:\nReturns the amount of the first sale using the first() aggregate function:",
+    "detail": "[DESCRIPTION]: Produce a single row containing the sum of the amount column:\nProduce one row per unique region, containing the sum of amount for each group:\nReturn only the regions that have a sum of amount higher than 100:\nReturn the number of unique values in the region column:\nReturn two values, the total sum of amount and the sum of amount minus columns where the region is north using the FILTER clause :\nReturns a list of all regions in order of the amount column:\nReturns the amount of the first sale using the first() aggregate function:<sep>[DEMO]: SELECT ; SELECT ; SELECT",
+    "example": [
+      "SELECT\nsum\n(\namount\n)\nFROM\nsales\n;",
+      "SELECT\nregion\n,\nsum\n(\namount\n)\nFROM\nsales\nGROUP\nBY\nregion\n;",
+      "SELECT\nregion\nFROM\nsales\nGROUP\nBY\nregion\nHAVING\nsum\n(\namount\n)\n>\n100\n;",
+      "SELECT\ncount\n(\nDISTINCT\nregion\n)\nFROM\nsales\n;",
+      "SELECT\nsum\n(\namount\n),\nsum\n(\namount\n)\nFILTER\n(\nregion\n!=\n'north'\n)\nFROM\nsales\n;",
+      "SELECT\nlist\n(\nregion\nORDER\nBY\namount\nDESC\n)\nFROM\nsales\n;",
+      "SELECT\nfirst\n(\namount\nORDER\nBY\ndate\nASC\n)\nFROM\nsales\n;"
+    ],
+    "category": "Aggregate",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/aggregates.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "DISTINCT Clause in Aggregate Functions",
+    "tree": "",
+    "description": "When the DISTINCT clause is provided, only distinct values are considered in the computation of the aggregate. This is typically used in combination with the count aggregate to get the number of distinct elements; but it can be used together with any aggregate function in the system. There are some aggregates that are insensitive to duplicate values (e.g., min and max ) and for them this clause is parsed and ignored.",
+    "detail": "[DESCRIPTION]: When the DISTINCT clause is provided, only distinct values are considered in the computation of the aggregate. This is typically used in combination with the count aggregate to get the number of distinct elements; but it can be used together with any aggregate function in the system. There are some aggregates that are insensitive to duplicate values (e.g., min and max ) and for them this clause is parsed and ignored.",
+    "example": [],
+    "category": "Aggregate",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/aggregates.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "ORDER BY Clause in Aggregate Functions",
+    "tree": "",
+    "description": "An ORDER BY clause can be provided after the last argument of the function call. Note the lack of the comma separator before the clause.\nThis clause ensures that the values being aggregated are sorted before applying the function. Most aggregate functions are order-insensitive, and for them this clause is parsed and discarded. However, there are some order-sensitive aggregates that can have non-deterministic results without ordering, e.g., first , last , list and string_agg / group_concat / listagg . These can be made deterministic by ordering the arguments.\nFor example:",
+    "detail": "[DESCRIPTION]: An ORDER BY clause can be provided after the last argument of the function call. Note the lack of the comma separator before the clause.\nThis clause ensures that the values being aggregated are sorted before applying the function. Most aggregate functions are order-insensitive, and for them this clause is parsed and discarded. However, there are some order-sensitive aggregates that can have non-deterministic results without ordering, e.g., first , last , list and string_agg / group_concat / listagg . These can be made deterministic by ordering the arguments.\nFor example:<sep>[DEMO]: SELECT",
+    "example": [
+      "SELECT\naggregate_function\n(\narg\n,\nsep\nORDER\nBY\nordering_criteria\n);"
+    ],
+    "category": "String",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/aggregates.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Handling NULL Values",
+    "tree": "",
+    "description": "All general aggregate functions ignore NULL s, except for list ( array_agg ), first ( arbitrary ) and last . To exclude NULL s from list , you can use a FILTER clause . To ignore NULL s from first , you can use the any_value aggregate .\nAll general aggregate functions except count return NULL on empty groups. In particular, list does not return an empty list, sum does not return zero, and string_agg does not return an empty string in this case.",
+    "detail": "[DESCRIPTION]: All general aggregate functions ignore NULL s, except for list ( array_agg ), first ( arbitrary ) and last . To exclude NULL s from list , you can use a FILTER clause . To ignore NULL s from first , you can use the any_value aggregate .\nAll general aggregate functions except count return NULL on empty groups. In particular, list does not return an empty list, sum does not return zero, and string_agg does not return an empty string in this case.",
+    "example": [],
+    "category": "String",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/aggregates.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "General Aggregate Functions",
+    "tree": "",
+    "description": "The table below shows the available general aggregate functions.",
+    "detail": "[DESCRIPTION]: The table below shows the available general aggregate functions.",
+    "example": [],
+    "category": "Aggregate",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/aggregates.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Approximate Aggregates",
+    "tree": "",
+    "description": "The table below shows the available approximate aggregate functions.",
+    "detail": "[DESCRIPTION]: The table below shows the available approximate aggregate functions.",
+    "example": [],
+    "category": "Aggregate",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/aggregates.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Statistical Aggregates",
+    "tree": "",
+    "description": "The table below shows the available statistical aggregate functions. They all ignore NULL values (in the case of a single input column x ), or pairs where either input is NULL (in the case of two input columns y and x ).",
+    "detail": "[DESCRIPTION]: The table below shows the available statistical aggregate functions. They all ignore NULL values (in the case of a single input column x ), or pairs where either input is NULL (in the case of two input columns y and x ).",
+    "example": [],
+    "category": "Aggregate",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/aggregates.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Ordered Set Aggregate Functions",
+    "tree": "",
+    "description": "The table below shows the available “ordered set” aggregate functions. These functions are specified using the WITHIN GROUP (ORDER BY sort_expression) syntax, and they are converted to an equivalent aggregate function that takes the ordering expression as the first argument.",
+    "detail": "[DESCRIPTION]: The table below shows the available “ordered set” aggregate functions. These functions are specified using the WITHIN GROUP (ORDER BY sort_expression) syntax, and they are converted to an equivalent aggregate function that takes the ordering expression as the first argument.",
+    "example": [],
+    "category": "Aggregate",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/aggregates.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Miscellaneous Aggregate Functions",
+    "tree": "",
+    "description": "",
+    "detail": "",
+    "example": [],
+    "category": "Aggregate",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/aggregates.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Array-Native Functions",
+    "tree": "",
+    "description": "",
+    "detail": "",
+    "example": [],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/array.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Bitstring Operators",
+    "tree": "",
+    "description": "The table below shows the available mathematical operators for BIT type.",
+    "detail": "[DESCRIPTION]: The table below shows the available mathematical operators for BIT type.",
+    "example": [],
+    "category": "String",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/bitstring.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Bitstring Functions",
+    "tree": "",
+    "description": "The table below shows the available scalar functions for BIT type.",
+    "detail": "[DESCRIPTION]: The table below shows the available scalar functions for BIT type.",
+    "example": [],
+    "category": "String",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/bitstring.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Bitstring Aggregate Functions",
+    "tree": "",
+    "description": "These aggregate functions are available for BIT type.",
+    "detail": "[DESCRIPTION]: These aggregate functions are available for BIT type.",
+    "example": [],
+    "category": "String",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/bitstring.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "strftime Examples",
+    "tree": "",
+    "description": "The strftime(timestamp, format) converts timestamps or dates to strings according to the specified pattern.",
+    "detail": "[DESCRIPTION]: The strftime(timestamp, format) converts timestamps or dates to strings according to the specified pattern.<sep>[DEMO]: SELECT ; 02/03/1992 ; SELECT",
+    "example": [
+      "SELECT\nstrftime\n(\nDATE\n'1992-03-02'\n,\n'%d/%m/%Y'\n);",
+      "02/03/1992",
+      "SELECT\nstrftime\n(\nTIMESTAMP\n'1992-03-02 20:32:45'\n,\n'%A, %-d %B %Y - %I:%M:%S %p'\n);"
+    ],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/dateformat.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "strptime Examples",
+    "tree": "",
+    "description": "The strptime(text, format) function converts strings to timestamps according to the specified pattern.\nThe strptime function throws an error on failure:\nTo return NULL on failure, use the try_strptime function :",
+    "detail": "[DESCRIPTION]: The strptime(text, format) function converts strings to timestamps according to the specified pattern.\nThe strptime function throws an error on failure:\nTo return NULL on failure, use the try_strptime function :<sep>[DEMO]: SELECT ; 1992-03-02 00:00:00 ; SELECT",
+    "example": [
+      "SELECT\nstrptime\n(\n'02/03/1992'\n,\n'%d/%m/%Y'\n);",
+      "1992-03-02 00:00:00",
+      "SELECT\nstrptime\n(\n'Monday, 2 March 1992 - 08:32:45 PM'\n,\n'%A, %-d %B %Y - %I:%M:%S %p'\n);",
+      "1992-03-02 20:32:45",
+      "SELECT\nstrptime\n(\n'02/50/1992'\n,\n'%d/%m/%Y'\n)\nAS\nx\n;",
+      "NULL"
+    ],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/dateformat.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "CSV Parsing",
+    "tree": "",
+    "description": "The date formats can also be specified during CSV parsing, either in the COPY statement or in the read_csv function. This can be done by either specifying a DATEFORMAT or a TIMESTAMPFORMAT (or both). DATEFORMAT will be used for converting dates, and TIMESTAMPFORMAT will be used for converting timestamps. Below are some examples for how to use this.\nIn a COPY statement:\nIn a read_csv function:",
+    "detail": "[DESCRIPTION]: The date formats can also be specified during CSV parsing, either in the COPY statement or in the read_csv function. This can be done by either specifying a DATEFORMAT or a TIMESTAMPFORMAT (or both). DATEFORMAT will be used for converting dates, and TIMESTAMPFORMAT will be used for converting timestamps. Below are some examples for how to use this.\nIn a COPY statement:\nIn a read_csv function:<sep>[DEMO]: SELECT",
+    "example": [
+      "SELECT\n*\nFROM\nread_csv\n(\n'test.csv'\n,\ndateformat\n=\n'%m/%d/%Y'\n,\ntimestampformat\n=\n'%A, %-d %B %Y - %I:%M:%S %p'\n);"
+    ],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/dateformat.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Format Specifiers",
+    "tree": "",
+    "description": "Below is a full list of all available format specifiers.",
+    "detail": "[DESCRIPTION]: Below is a full list of all available format specifiers.",
+    "example": [],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/dateformat.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Date Operators",
+    "tree": "",
+    "description": "The table below shows the available mathematical operators for DATE types.\nAdding to or subtracting from infinite values produces the same infinite value.",
+    "detail": "[DESCRIPTION]: The table below shows the available mathematical operators for DATE types.\nAdding to or subtracting from infinite values produces the same infinite value.",
+    "example": [],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/date.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Date Functions",
+    "tree": "",
+    "description": "The table below shows the available functions for DATE types. Dates can also be manipulated with the timestamp functions through type promotion.",
+    "detail": "[DESCRIPTION]: The table below shows the available functions for DATE types. Dates can also be manipulated with the timestamp functions through type promotion.",
+    "example": [],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/date.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Date Part Extraction Functions",
+    "tree": "",
+    "description": "There are also dedicated extraction functions to get the subfields . A few examples include extracting the day from a date, or the day of the week from a date.\nFunctions applied to infinite dates will either return the same infinite dates (e.g., greatest ) or NULL (e.g., date_part ) depending on what “makes sense”. In general, if the function needs to examine the parts of the infinite date, the result will be NULL .",
+    "detail": "[DESCRIPTION]: There are also dedicated extraction functions to get the subfields . A few examples include extracting the day from a date, or the day of the week from a date.\nFunctions applied to infinite dates will either return the same infinite dates (e.g., greatest ) or NULL (e.g., date_part ) depending on what “makes sense”. In general, if the function needs to examine the parts of the infinite date, the result will be NULL .",
+    "example": [],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/date.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Part Specifiers Usable as Date Part Specifiers and in Intervals",
+    "tree": "",
+    "description": "",
+    "detail": "",
+    "example": [],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/datepart.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Part Specifiers Only Usable as Date Part Specifiers",
+    "tree": "",
+    "description": "Note that the time zone parts are all zero unless a time zone extension such as ICU has been installed to support TIMESTAMP WITH TIME ZONE .",
+    "detail": "[DESCRIPTION]: Note that the time zone parts are all zero unless a time zone extension such as ICU has been installed to support TIMESTAMP WITH TIME ZONE .",
+    "example": [],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/datepart.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Part Functions",
+    "tree": "",
+    "description": "There are dedicated extraction functions to get certain subfields:",
+    "detail": "[DESCRIPTION]: There are dedicated extraction functions to get certain subfields:",
+    "example": [],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/datepart.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Interval Operators",
+    "tree": "",
+    "description": "The table below shows the available mathematical operators for INTERVAL types.",
+    "detail": "[DESCRIPTION]: The table below shows the available mathematical operators for INTERVAL types.",
+    "example": [],
+    "category": "Mathematical",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/interval.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Interval Functions",
+    "tree": "",
+    "description": "The table below shows the available scalar functions for INTERVAL types.",
+    "detail": "[DESCRIPTION]: The table below shows the available scalar functions for INTERVAL types.",
+    "example": [],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/interval.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "list_transform(list, lambda(x))",
+    "tree": "",
+    "description": "",
+    "detail": "",
+    "example": [],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/lambda.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "list_filter(list, lambda(x))",
+    "tree": "",
+    "description": "",
+    "detail": "",
+    "example": [],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/lambda.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "list_reduce(list, lambda(x, y)[, initial_value])",
+    "tree": "",
+    "description": "",
+    "detail": "",
+    "example": [],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/lambda.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Nesting Lambda Functions",
+    "tree": "",
+    "description": "All scalar functions can be arbitrarily nested. For example, nested lambda functions to get all squares of even list elements:\nNested lambda function to add each element of the first list to the sum of the second list:",
+    "detail": "[DESCRIPTION]: All scalar functions can be arbitrarily nested. For example, nested lambda functions to get all squares of even list elements:\nNested lambda function to add each element of the first list to the sum of the second list:<sep>[DEMO]: SELECT ; [0, 4, 16] ; SELECT",
+    "example": [
+      "SELECT\nlist_transform\n(\nlist_filter\n([\n0\n,\n1\n,\n2\n,\n3\n,\n4\n,\n5\n],\nlambda\nx\n:\nx\n%\n2\n=\n0\n),\nlambda\ny\n:\ny\n*\ny\n);",
+      "[0, 4, 16]",
+      "SELECT\nlist_transform\n(\n[\n1\n,\n2\n,\n3\n],\nlambda\nx\n:\nlist_reduce\n([\n4\n,\n5\n,\n6\n],\nlambda\na\n,\nb\n:\na\n+\nb\n)\n+\nx\n);",
+      "[16, 17, 18]"
+    ],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/lambda.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Scoping",
+    "tree": "",
+    "description": "Lambda functions confirm to scoping rules in the following order:\n- inner lambda parameters\n- outer lambda parameters\n- column names\n- macro parameters",
+    "detail": "[DESCRIPTION]: Lambda functions confirm to scoping rules in the following order:\n- inner lambda parameters\n- outer lambda parameters\n- column names\n- macro parameters<sep>[DEMO]: [15, 16]",
+    "example": [
+      "[15, 16]"
+    ],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/lambda.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Indexes as Parameters",
+    "tree": "",
+    "description": "All lambda functions accept an optional extra parameter that represents the index of the current element. This is always the last parameter of the lambda function (e.g., i in (x, i) ), and is 1-based (i.e., the first element has index 1).\nGet all elements that are larger than their index:",
+    "detail": "[DESCRIPTION]: All lambda functions accept an optional extra parameter that represents the index of the current element. This is always the last parameter of the lambda function (e.g., i in (x, i) ), and is 1-based (i.e., the first element has index 1).\nGet all elements that are larger than their index:<sep>[DEMO]: SELECT ; [3, 5]",
+    "example": [
+      "SELECT\nlist_filter\n([\n1\n,\n3\n,\n1\n,\n5\n],\nlambda\nx\n,\ni\n:\nx\n>\ni\n);",
+      "[3, 5]"
+    ],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/lambda.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "list_transform Examples",
+    "tree": "",
+    "description": "Incrementing each list element by one:\nTransforming strings:\nCombining lambda functions with other functions:",
+    "detail": "[DESCRIPTION]: Incrementing each list element by one:\nTransforming strings:\nCombining lambda functions with other functions:<sep>[DEMO]: SELECT ; [2, 3, NULL, 4] ; SELECT",
+    "example": [
+      "SELECT\nlist_transform\n([\n1\n,\n2\n,\nNULL\n,\n3\n],\nlambda\nx\n:\nx\n+\n1\n);",
+      "[2, 3, NULL, 4]",
+      "SELECT\nlist_transform\n([\n'Duck'\n,\n'Goose'\n,\n'Sparrow'\n],\nlambda\ns\n:\nconcat\n(\ns\n,\n'DB'\n));",
+      "[DuckDB, GooseDB, SparrowDB]",
+      "SELECT\nlist_transform\n([\n5\n,\nNULL\n,\n6\n],\nlambda\nx\n:\ncoalesce\n(\nx\n,\n0\n)\n+\n1\n);",
+      "[6, 1, 7]"
+    ],
+    "category": "String",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/lambda.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "list_filter Examples",
+    "tree": "",
+    "description": "Filter out negative values:\nDivisible by 2 and 5:\nIn combination with range(...) to construct lists:",
+    "detail": "[DESCRIPTION]: Filter out negative values:\nDivisible by 2 and 5:\nIn combination with range(...) to construct lists:<sep>[DEMO]: SELECT ; [5, 7] ; SELECT",
+    "example": [
+      "SELECT\nlist_filter\n([\n5\n,\n-6\n,\nNULL\n,\n7\n],\nlambda\nx\n:\nx\n>\n0\n);",
+      "[5, 7]",
+      "SELECT\nlist_filter\n(\nlist_filter\n([\n2\n,\n4\n,\n3\n,\n1\n,\n20\n,\n10\n,\n3\n,\n30\n],\nlambda\nx\n:\nx\n%\n2\n=\n0\n),\nlambda\ny\n:\ny\n%\n5\n=\n0\n);",
+      "[20, 10, 30]",
+      "SELECT\nlist_filter\n([\n1\n,\n2\n,\n3\n,\n4\n],\nlambda\nx\n:\nx\n>\n#\n1\n)\nFROM\nrange\n(\n4\n);"
+    ],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/lambda.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "list_reduce Examples",
+    "tree": "",
+    "description": "Sum of all list elements:\nOnly add up list elements if they are greater than 2:\nConcat all list elements:\nConcatenate elements with the index without an initial value:\nConcatenate elements with the index with an initial value:",
+    "detail": "[DESCRIPTION]: Sum of all list elements:\nOnly add up list elements if they are greater than 2:\nConcat all list elements:\nConcatenate elements with the index without an initial value:\nConcatenate elements with the index with an initial value:<sep>[DEMO]: SELECT ; 10 ; SELECT",
+    "example": [
+      "SELECT\nlist_reduce\n([\n1\n,\n2\n,\n3\n,\n4\n],\nlambda\nacc\n,\nx\n:\nacc\n+\nx\n);",
+      "10",
+      "SELECT\nlist_reduce\n(\nlist_filter\n([\n1\n,\n2\n,\n3\n,\n4\n],\nlambda\nx\n:\nx\n>\n2\n),\nlambda\nacc\n,\nx\n:\nacc\n+\nx\n);",
+      "7",
+      "SELECT\nlist_reduce\n([\n'DuckDB'\n,\n'is'\n,\n'awesome'\n],\nlambda\nacc\n,\nx\n:\nconcat\n(\nacc\n,\n' '\n,\nx\n));",
+      "DuckDB is awesome",
+      "SELECT\nlist_reduce\n(\n[\n'a'\n,\n'b'\n,\n'c'\n,\n'd'\n],\nlambda\nx\n,\ny\n,\ni\n:\nx\n||\n' - '\n||\nCAST\n(\ni\nAS\nVARCHAR\n)\n||\n' - '\n||\ny\n);",
+      "a - 2 - b - 3 - c - 4 - d",
+      "SELECT\nlist_reduce\n(\n[\n'a'\n,\n'b'\n,\n'c'\n,\n'd'\n],\nlambda\nx\n,\ny\n,\ni\n:\nx\n||\n' - '\n||\nCAST\n(\ni\nAS\nVARCHAR\n)\n||\n' - '\n||\ny\n,\n'INITIAL'\n);"
+    ],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/lambda.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Limitations",
+    "tree": "",
+    "description": "Subqueries in lambda expressions are currently not supported. For example:",
+    "detail": "[DESCRIPTION]: Subqueries in lambda expressions are currently not supported. For example:<sep>[DEMO]: SELECT",
+    "example": [
+      "SELECT\nlist_apply\n([\n1\n,\n2\n,\n3\n],\nlambda\nx\n:\n(\nSELECT\n42\n)\n+\nx\n);"
+    ],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/lambda.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "List Operators",
+    "tree": "",
+    "description": "The following operators are supported for lists:",
+    "detail": "[DESCRIPTION]: The following operators are supported for lists:",
+    "example": [],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/list.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "List Comprehension",
+    "tree": "",
+    "description": "Python-style list comprehension can be used to compute expressions over elements in a list. For example:\nList comprehensions can also use the position of the list elements by adding a second variable. In the following example, we use x, i , where x is the value and i is the position:\nUnder the hood, [f(x) FOR x IN y IF g(x)] is translated to list_transform(list_filter(y, x -> f(x)), x -> f(x)) .",
+    "detail": "[DESCRIPTION]: Python-style list comprehension can be used to compute expressions over elements in a list. For example:\nList comprehensions can also use the position of the list elements by adding a second variable. In the following example, we use x, i , where x is the value and i is the position:\nUnder the hood, [f(x) FOR x IN y IF g(x)] is translated to list_transform(list_filter(y, x -> f(x)), x -> f(x)) .<sep>[DEMO]: SELECT ; SELECT ; SELECT",
+    "example": [
+      "SELECT\n[\nlower\n(\nx\n)\nFOR\nx\nIN\nstrings\n]\nAS\nstrings\nFROM\n(\nVALUES\n([\n'Hello'\n,\n''\n,\n'World'\n]))\nt\n(\nstrings\n);",
+      "SELECT\n[\nupper\n(\nx\n)\nFOR\nx\nIN\nstrings\nIF\nlen\n(\nx\n)\n>\n0\n]\nAS\nstrings\nFROM\n(\nVALUES\n([\n'Hello'\n,\n''\n,\n'World'\n]))\nt\n(\nstrings\n);",
+      "SELECT\n[\n4\n,\n5\n,\n6\n]\nAS\nl\n,\n[\nx\nFOR\nx\n,\ni\nIN\nl\nIF\ni\n!=\n2\n]\nAS\nfiltered\n;"
+    ],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/list.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "range",
+    "tree": "",
+    "description": "The range function creates a list of values in the range between start and stop . The start parameter is inclusive, while the stop parameter is exclusive. The default value of start is 0 and the default value of step is 1.\nBased on the number of arguments, the following variants of range exist.",
+    "detail": "[DESCRIPTION]: The range function creates a list of values in the range between start and stop . The start parameter is inclusive, while the stop parameter is exclusive. The default value of start is 0 and the default value of step is 1.\nBased on the number of arguments, the following variants of range exist.<sep>[DEMO]: SELECT ; [0, 1, 2, 3, 4] ; SELECT",
+    "example": [
+      "SELECT\nrange\n(\n5\n);",
+      "[0, 1, 2, 3, 4]",
+      "SELECT\nrange\n(\n2\n,\n5\n);",
+      "[2, 3, 4]",
+      "SELECT\nrange\n(\n2\n,\n5\n,\n3\n);",
+      "[2]"
+    ],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/list.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "generate_series",
+    "tree": "",
+    "description": "The generate_series function creates a list of values in the range between start and stop . Both the start and the stop parameters are inclusive. The default value of start is 0 and the default value of step is 1. Based on the number of arguments, the following variants of generate_series exist.",
+    "detail": "[DESCRIPTION]: The generate_series function creates a list of values in the range between start and stop . Both the start and the stop parameters are inclusive. The default value of start is 0 and the default value of step is 1. Based on the number of arguments, the following variants of generate_series exist.<sep>[DEMO]: SELECT ; [0, 1, 2, 3, 4, 5] ; SELECT",
+    "example": [
+      "SELECT\ngenerate_series\n(\n5\n);",
+      "[0, 1, 2, 3, 4, 5]",
+      "SELECT\ngenerate_series\n(\n2\n,\n5\n);",
+      "[2, 3, 4, 5]",
+      "SELECT\ngenerate_series\n(\n2\n,\n5\n,\n3\n);",
+      "[2, 5]",
+      "SELECT\ngenerate_subscripts\n([\n4\n,\n5\n,\n6\n],\n1\n)\nAS\ni\n;"
+    ],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/list.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Date Ranges",
+    "tree": "",
+    "description": "Date ranges are also supported for TIMESTAMP and TIMESTAMP WITH TIME ZONE values. Note that for these types, the stop and step arguments have to be specified explicitly (a default value is not provided).",
+    "detail": "[DESCRIPTION]: Date ranges are also supported for TIMESTAMP and TIMESTAMP WITH TIME ZONE values. Note that for these types, the stop and step arguments have to be specified explicitly (a default value is not provided).<sep>[DEMO]: SELECT ; SELECT",
+    "example": [
+      "SELECT\n*\nFROM\nrange\n(\nDATE\n'1992-01-01'\n,\nDATE\n'1992-03-01'\n,\nINTERVAL\n'1'\nMONTH\n);",
+      "SELECT\n*\nFROM\ngenerate_series\n(\nDATE\n'1992-01-01'\n,\nDATE\n'1992-03-01'\n,\nINTERVAL\n'1'\nMONTH\n);"
+    ],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/list.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Slicing",
+    "tree": "",
+    "description": "The function list_slice can be used to extract a sublist from a list. The following variants exist:\n- list_slice(list, begin, end)\n- list_slice(list, begin, end, step)\n- array_slice(list, begin, end)\n- array_slice(list, begin, end, step)\n- list[begin:end]\n- list[begin:end:step]\nThe arguments are as follows:\n- list Is the list to be sliced\n- begin Is the index of the first element to be included in the slice When begin < 0 the index is counted from the end of the list When begin < 0 and -begin > length , begin is clamped to the beginning of the list When begin > length , the result is an empty list Bracket Notation: When begin is omitted, it defaults to the beginning of the list\n- end Is the index of the last element to be included in the slice When end < 0 the index is counted from the end of the list When end > length , end is clamped to length When end < begin , the result is an empty list Bracket Notation: When end is omitted, it defaults to the end of the list. When end is omitted and a step is provided, end must be replaced with a -\n- step (optional) Is the step size between elements in the slice When step < 0 the slice is reversed, and begin and end are swapped Must be non-zero",
+    "detail": "[DESCRIPTION]: The function list_slice can be used to extract a sublist from a list. The following variants exist:\n- list_slice(list, begin, end)\n- list_slice(list, begin, end, step)\n- array_slice(list, begin, end)\n- array_slice(list, begin, end, step)\n- list[begin:end]\n- list[begin:end:step]\nThe arguments are as follows:\n- list Is the list to be sliced\n- begin Is the index of the first element to be included in the slice When begin < 0 the index is counted from the end of the list When begin < 0 and -begin > length , begin is clamped to the beginning of the list When begin > length , the result is an empty list Bracket Notation: When begin is omitted, it defaults to the beginning of the list\n- end Is the index of the last element to be included in the slice When end < 0 the index is counted from the end of the list When end > length , end is clamped to length When end < begin , the result is an empty list Bracket Notation: When end is omitted, it defaults to the end of the list. When end is omitted and a step is provided, end must be replaced with a -\n- step (optional) Is the step size between elements in the slice When step < 0 the slice is reversed, and begin and end are swapped Must be non-zero<sep>[DEMO]: SELECT ; [2, 3, 4] ; SELECT",
+    "example": [
+      "SELECT\nlist_slice\n([\n1\n,\n2\n,\n3\n,\n4\n,\n5\n],\n2\n,\n4\n);",
+      "[2, 3, 4]",
+      "SELECT\n([\n1\n,\n2\n,\n3\n,\n4\n,\n5\n])[\n2\n:\n4\n:\n2\n];",
+      "[2, 4]",
+      "SELECT\n([\n1\n,\n2\n,\n3\n,\n4\n,\n5\n])[\n4\n:\n2\n:\n-2\n];",
+      "[4, 2]",
+      "SELECT\n([\n1\n,\n2\n,\n3\n,\n4\n,\n5\n])[:];",
+      "[1, 2, 3, 4, 5]",
+      "SELECT\n([\n1\n,\n2\n,\n3\n,\n4\n,\n5\n])[:\n-\n:\n2\n];",
+      "[1, 3, 5]",
+      "SELECT\n([\n1\n,\n2\n,\n3\n,\n4\n,\n5\n])[:\n-\n:\n-2\n];",
+      "[5, 3, 1]"
+    ],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/list.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "list_* Rewrite Functions",
+    "tree": "",
+    "description": "The following is a list of existing rewrites. Rewrites simplify the use of the list aggregate function by only taking the list (column) as their argument. list_avg , list_var_samp , list_var_pop , list_stddev_pop , list_stddev_samp , list_sem , list_approx_count_distinct , list_bit_xor , list_bit_or , list_bit_and , list_bool_and , list_bool_or , list_count , list_entropy , list_last , list_first , list_kurtosis , list_kurtosis_pop , list_min , list_max , list_product , list_skewness , list_sum , list_string_agg , list_mode , list_median , list_mad and list_histogram .",
+    "detail": "[DESCRIPTION]: The following is a list of existing rewrites. Rewrites simplify the use of the list aggregate function by only taking the list (column) as their argument. list_avg , list_var_samp , list_var_pop , list_stddev_pop , list_stddev_samp , list_sem , list_approx_count_distinct , list_bit_xor , list_bit_or , list_bit_and , list_bool_and , list_bool_or , list_count , list_entropy , list_last , list_first , list_kurtosis , list_kurtosis_pop , list_min , list_max , list_product , list_skewness , list_sum , list_string_agg , list_mode , list_median , list_mad and list_histogram .<sep>[DEMO]: SELECT ; -4 ; SELECT",
+    "example": [
+      "SELECT\nlist_min\n([\n1\n,\n2\n,\n-4\n,\nNULL\n]);",
+      "-4",
+      "SELECT\nlist_sum\n([\n2\n,\n4\n,\n8\n,\n42\n]);",
+      "56",
+      "SELECT\nlist_last\n([[\n1\n,\n2\n],\n[\nNULL\n],\n[\n2\n,\n10\n,\n3\n]]);",
+      "[2, 10, 3]",
+      "SELECT\narray_to_string\n([\n1\n,\n2\n,\n3\n],\n'-'\n)\nAS\nstr\n;",
+      "1-2-3",
+      "SELECT\nlist_aggr\n([\n1\n,\n2\n,\n3\n],\n'string_agg'\n,\n'-'\n)\nAS\nstr\n;"
+    ],
+    "category": "Aggregate",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/list.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Sorting Lists",
+    "tree": "",
+    "description": "The function list_sort sorts the elements of a list either in ascending or descending order. In addition, it allows to provide whether NULL values should be moved to the beginning or to the end of the list. It has the same sorting behavior as DuckDB's ORDER BY clause. Therefore, (nested) values compare the same in list_sort as in ORDER BY .\nBy default, if no modifiers are provided, DuckDB sorts ASC NULLS FIRST . I.e., the values are sorted in ascending order and NULL values are placed first. This is identical to the default sort order of SQLite. The default sort order can be changed using PRAGMA statements. .\nlist_sort leaves it open to the user whether they want to use the default sort order or a custom order. list_sort takes up to two additional optional parameters. The second parameter provides the sort order and can be either ASC or DESC . The third parameter provides the NULL order and can be either NULLS FIRST or NULLS LAST .\nThis query uses the default sort order and the default NULL order.\nThis query provides the sort order. The NULL order uses the configurable default value.\nThis query provides both the sort order and the NULL order.\nlist_reverse_sort has an optional second parameter providing the NULL sort order. It can be either NULLS FIRST or NULLS LAST .\nThis query uses the default NULL sort order.\nThis query provides the NULL sort order.",
+    "detail": "[DESCRIPTION]: The function list_sort sorts the elements of a list either in ascending or descending order. In addition, it allows to provide whether NULL values should be moved to the beginning or to the end of the list. It has the same sorting behavior as DuckDB's ORDER BY clause. Therefore, (nested) values compare the same in list_sort as in ORDER BY .\nBy default, if no modifiers are provided, DuckDB sorts ASC NULLS FIRST . I.e., the values are sorted in ascending order and NULL values are placed first. This is identical to the default sort order of SQLite. The default sort order can be changed using PRAGMA statements. .\nlist_sort leaves it open to the user whether they want to use the default sort order or a custom order. list_sort takes up to two additional optional parameters. The second parameter provides the sort order and can be either ASC or DESC . The third parameter provides the NULL order and can be either NULLS FIRST or NULLS LAST .\nThis query uses the default sort order and the default NULL order.\nThis query provides the sort order. The NULL order uses the configurable default value.\nThis query provides both the sort order and the NULL order.\nlist_reverse_sort has an optional second parameter providing the NULL sort order. It can be either NULLS FIRST or NULLS LAST .\nThis query uses the default NULL sort order.\nThis query provides the NULL sort order.<sep>[DEMO]: SELECT ; SELECT ; SELECT",
+    "example": [
+      "SELECT\nlist_sort\n([\n1\n,\n3\n,\nNULL\n,\n5\n,\nNULL\n,\n-5\n]);",
+      "SELECT\nlist_sort\n([\n1\n,\n3\n,\nNULL\n,\n2\n],\n'ASC'\n);",
+      "SELECT\nlist_sort\n([\n1\n,\n3\n,\nNULL\n,\n2\n],\n'DESC'\n,\n'NULLS FIRST'\n);",
+      "SELECT\nlist_reverse_sort\n([\n1\n,\n3\n,\nNULL\n,\n2\n],\n'NULLS LAST'\n);"
+    ],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/list.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Flattening",
+    "tree": "",
+    "description": "The flatten function is a scalar function that converts a list of lists into a single list by concatenating each sub-list together. Note that this only flattens one level at a time, not all levels of sub-lists.\nConvert a list of lists into a single list:\nIf the list has multiple levels of lists, only the first level of sub-lists is concatenated into a single list:\nIn general, the input to the flatten function should be a list of lists (not a single level list). However, the behavior of the flatten function has specific behavior when handling empty lists and NULL values.\nIf the input list is empty, return an empty list:\nIf the entire input to flatten is NULL , return NULL :\nIf a list whose only entry is NULL is flattened, return an empty list:\nIf the sub-list in a list of lists only contains NULL , do not modify the sub-list:\nEven if the only contents of each sub-list is NULL , still concatenate them together. Note that no de-duplication occurs when flattening. See list_distinct function for de-duplication:",
+    "detail": "[DESCRIPTION]: The flatten function is a scalar function that converts a list of lists into a single list by concatenating each sub-list together. Note that this only flattens one level at a time, not all levels of sub-lists.\nConvert a list of lists into a single list:\nIf the list has multiple levels of lists, only the first level of sub-lists is concatenated into a single list:\nIn general, the input to the flatten function should be a list of lists (not a single level list). However, the behavior of the flatten function has specific behavior when handling empty lists and NULL values.\nIf the input list is empty, return an empty list:\nIf the entire input to flatten is NULL , return NULL :\nIf a list whose only entry is NULL is flattened, return an empty list:\nIf the sub-list in a list of lists only contains NULL , do not modify the sub-list:\nEven if the only contents of each sub-list is NULL , still concatenate them together. Note that no de-duplication occurs when flattening. See list_distinct function for de-duplication:<sep>[DEMO]: SELECT ; [1, 2, 3, 4] ; SELECT",
+    "example": [
+      "SELECT\nflatten\n([\n[\n1\n,\n2\n],\n[\n3\n,\n4\n]\n]);",
+      "[1, 2, 3, 4]",
+      "SELECT\nflatten\n([\n[\n[\n1\n,\n2\n],\n[\n3\n,\n4\n],\n],\n[\n[\n5\n,\n6\n],\n[\n7\n,\n8\n],\n]\n]);",
+      "[[1, 2], [3, 4], [5, 6], [7, 8]]",
+      "SELECT\nflatten\n([]);",
+      "[]",
+      "SELECT\nflatten\n(\nNULL\n);",
+      "NULL",
+      "SELECT\nflatten\n([\nNULL\n]);",
+      "[NULL]",
+      "SELECT\nflatten\n([[\nNULL\n],\n[\nNULL\n]]);",
+      "[NULL, NULL]"
+    ],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/list.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Lambda Functions",
+    "tree": "",
+    "description": "DuckDB supports lambda functions in the form (parameter1, parameter2, ...) -> expression . For details, see the lambda functions page .",
+    "detail": "[DESCRIPTION]: DuckDB supports lambda functions in the form (parameter1, parameter2, ...) -> expression . For details, see the lambda functions page .",
+    "example": [],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/list.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Related Functions",
+    "tree": "",
+    "description": "- The aggregate functions list and histogram produce lists and lists of structs.\n- The unnest function is used to unnest a list by one level.",
+    "detail": "[DESCRIPTION]: - The aggregate functions list and histogram produce lists and lists of structs.\n- The unnest function is used to unnest a list by one level.",
+    "example": [],
+    "category": "Aggregate",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/list.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Division and Modulo Operators",
+    "tree": "",
+    "description": "There are two division operators: / and // . They are equivalent when at least one of the operands is a FLOAT or a DOUBLE . When both operands are integers, / performs floating points division ( 5 / 2 = 2.5 ) while // performs integer division ( 5 // 2 = 2 ).",
+    "detail": "[DESCRIPTION]: There are two division operators: / and // . They are equivalent when at least one of the operands is a FLOAT or a DOUBLE . When both operands are integers, / performs floating points division ( 5 / 2 = 2.5 ) while // performs integer division ( 5 // 2 = 2 ).",
+    "example": [],
+    "category": "Mathematical",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/numeric.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Supported Types",
+    "tree": "",
+    "description": "The modulo, bitwise, and negation and factorial operators work only on integral data types, whereas the others are available for all numeric data types.",
+    "detail": "[DESCRIPTION]: The modulo, bitwise, and negation and factorial operators work only on integral data types, whereas the others are available for all numeric data types.",
+    "example": [],
+    "category": "Mathematical",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/numeric.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Numeric Functions",
+    "tree": "",
+    "description": "The table below shows the available mathematical functions.",
+    "detail": "[DESCRIPTION]: The table below shows the available mathematical functions.",
+    "example": [],
+    "category": "Mathematical",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/numeric.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "LIKE",
+    "tree": "",
+    "description": "The LIKE expression returns true if the string matches the supplied pattern. (As expected, the NOT LIKE expression returns false if LIKE returns true , and vice versa. An equivalent expression is NOT (string LIKE pattern) .)\nIf pattern does not contain percent signs or underscores, then the pattern only represents the string itself; in that case LIKE acts like the equals operator. An underscore ( _ ) in pattern stands for (matches) any single character; a percent sign ( % ) matches any sequence of zero or more characters.\nLIKE pattern matching always covers the entire string. Therefore, if it's desired to match a sequence anywhere within a string, the pattern must start and end with a percent sign.\nSome examples:\nThe keyword ILIKE can be used instead of LIKE to make the match case-insensitive according to the active locale:\nTo search within a string for a character that is a wildcard ( % or _ ), the pattern must use an ESCAPE clause and an escape character to indicate the wildcard should be treated as a literal character instead of a wildcard. See an example below.\nAdditionally, the function like_escape has the same functionality as a LIKE expression with an ESCAPE clause, but using function syntax. See the Text Functions Docs for details.\nSearch for strings with 'a' then a literal percent sign then 'c':\nCase-insensitive ILIKE with ESCAPE:\nThere are also alternative characters that can be used as keywords in place of LIKE expressions. These enhance PostgreSQL compatibility.",
+    "detail": "[DESCRIPTION]: The LIKE expression returns true if the string matches the supplied pattern. (As expected, the NOT LIKE expression returns false if LIKE returns true , and vice versa. An equivalent expression is NOT (string LIKE pattern) .)\nIf pattern does not contain percent signs or underscores, then the pattern only represents the string itself; in that case LIKE acts like the equals operator. An underscore ( _ ) in pattern stands for (matches) any single character; a percent sign ( % ) matches any sequence of zero or more characters.\nLIKE pattern matching always covers the entire string. Therefore, if it's desired to match a sequence anywhere within a string, the pattern must start and end with a percent sign.\nSome examples:\nThe keyword ILIKE can be used instead of LIKE to make the match case-insensitive according to the active locale:\nTo search within a string for a character that is a wildcard ( % or _ ), the pattern must use an ESCAPE clause and an escape character to indicate the wildcard should be treated as a literal character instead of a wildcard. See an example below.\nAdditionally, the function like_escape has the same functionality as a LIKE expression with an ESCAPE clause, but using function syntax. See the Text Functions Docs for details.\nSearch for strings with 'a' then a literal percent sign then 'c':\nCase-insensitive ILIKE with ESCAPE:\nThere are also alternative characters that can be used as keywords in place of LIKE expressions. These enhance PostgreSQL compatibility.<sep>[DEMO]: SELECT ; SELECT ; SELECT",
+    "example": [
+      "SELECT\n'abc'\nLIKE\n'abc'\n;\n-- true\nSELECT\n'abc'\nLIKE\n'a%'\n;\n-- true\nSELECT\n'abc'\nLIKE\n'_b_'\n;\n-- true\nSELECT\n'abc'\nLIKE\n'c'\n;\n-- false\nSELECT\n'abc'\nLIKE\n'c%'\n;\n-- false\nSELECT\n'abc'\nLIKE\n'%c'\n;\n-- true\nSELECT\n'abc'\nNOT\nLIKE\n'%c'\n;\n-- false",
+      "SELECT\n'abc'\nILIKE\n'%C'\n;\n-- true",
+      "SELECT\n'abc'\nNOT\nILIKE\n'%C'\n;\n-- false",
+      "SELECT\n'a%c'\nLIKE\n'a$%c'\nESCAPE\n'$'\n;\n-- true\nSELECT\n'azc'\nLIKE\n'a$%c'\nESCAPE\n'$'\n;\n-- false",
+      "SELECT\n'A%c'\nILIKE\n'a$%c'\nESCAPE\n'$'\n;\n-- true"
+    ],
+    "category": "String",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/pattern_matching.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "SIMILAR TO",
+    "tree": "",
+    "description": "The SIMILAR TO operator returns true or false depending on whether its pattern matches the given string. It is similar to LIKE , except that it interprets the pattern using a regular expression . Like LIKE , the SIMILAR TO operator succeeds only if its pattern matches the entire string; this is unlike common regular expression behavior where the pattern can match any part of the string.\nA regular expression is a character sequence that is an abbreviated definition of a set of strings (a regular set). A string is said to match a regular expression if it is a member of the regular set described by the regular expression. As with LIKE , pattern characters match string characters exactly unless they are special characters in the regular expression language — but regular expressions use different special characters than LIKE does.\nSome examples:",
+    "detail": "[DESCRIPTION]: The SIMILAR TO operator returns true or false depending on whether its pattern matches the given string. It is similar to LIKE , except that it interprets the pattern using a regular expression . Like LIKE , the SIMILAR TO operator succeeds only if its pattern matches the entire string; this is unlike common regular expression behavior where the pattern can match any part of the string.\nA regular expression is a character sequence that is an abbreviated definition of a set of strings (a regular set). A string is said to match a regular expression if it is a member of the regular set described by the regular expression. As with LIKE , pattern characters match string characters exactly unless they are special characters in the regular expression language — but regular expressions use different special characters than LIKE does.\nSome examples:<sep>[DEMO]: SELECT",
+    "example": [
+      "SELECT\n'abc'\nSIMILAR\nTO\n'abc'\n;\n-- true\nSELECT\n'abc'\nSIMILAR\nTO\n'a'\n;\n-- false\nSELECT\n'abc'\nSIMILAR\nTO\n'.*(b|d).*'\n;\n-- true\nSELECT\n'abc'\nSIMILAR\nTO\n'(b|c).*'\n;\n-- false\nSELECT\n'abc'\nNOT\nSIMILAR\nTO\n'abc'\n;\n-- false"
+    ],
+    "category": "String",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/pattern_matching.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "GLOB",
+    "tree": "",
+    "description": "The GLOB operator returns true or false if the string matches the GLOB pattern. The GLOB operator is most commonly used when searching for filenames that follow a specific pattern (for example a specific file extension).\nSome examples:\nThe bracket syntax is case-sensitive:\nThe ! applies to all characters within the brackets:\nTo negate a GLOB operator, negate the entire expression:\nThree tildes ( ~~~ ) may also be used in place of the GLOB keyword.",
+    "detail": "[DESCRIPTION]: The GLOB operator returns true or false if the string matches the GLOB pattern. The GLOB operator is most commonly used when searching for filenames that follow a specific pattern (for example a specific file extension).\nSome examples:\nThe bracket syntax is case-sensitive:\nThe ! applies to all characters within the brackets:\nTo negate a GLOB operator, negate the entire expression:\nThree tildes ( ~~~ ) may also be used in place of the GLOB keyword.<sep>[DEMO]: SELECT ; SELECT ; SELECT",
+    "example": [
+      "SELECT\n'best.txt'\nGLOB\n'*.txt'\n;\n-- true\nSELECT\n'best.txt'\nGLOB\n'????.txt'\n;\n-- true\nSELECT\n'best.txt'\nGLOB\n'?.txt'\n;\n-- false\nSELECT\n'best.txt'\nGLOB\n'[abc]est.txt'\n;\n-- true\nSELECT\n'best.txt'\nGLOB\n'[a-z]est.txt'\n;\n-- true",
+      "SELECT\n'Best.txt'\nGLOB\n'[a-z]est.txt'\n;\n-- false\nSELECT\n'Best.txt'\nGLOB\n'[a-zA-Z]est.txt'\n;\n-- true",
+      "SELECT\n'Best.txt'\nGLOB\n'[!a-zA-Z]est.txt'\n;\n-- false",
+      "SELECT\nNOT\n'best.txt'\nGLOB\n'*.txt'\n;\n-- false"
+    ],
+    "category": "String",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/pattern_matching.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Glob Function to Find Filenames",
+    "tree": "",
+    "description": "The glob pattern matching syntax can also be used to search for filenames using the glob table function. It accepts one parameter: the path to search (which may include glob patterns).\nSearch the current directory for all files:",
+    "detail": "[DESCRIPTION]: The glob pattern matching syntax can also be used to search for filenames using the glob table function. It accepts one parameter: the path to search (which may include glob patterns).\nSearch the current directory for all files:<sep>[DEMO]: SELECT",
+    "example": [
+      "SELECT\n*\nFROM\nglob\n(\n'*'\n);"
+    ],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/pattern_matching.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Globbing Semantics",
+    "tree": "",
+    "description": "DuckDB's globbing implementation follows the semantics of Python's glob and not the glob used in the shell. A notable difference is the behavior of the **/ construct: **/ filename will not return a file with filename in top-level directory. For example, with a README.md file present in the directory, the following query finds it:\nHowever, the following query returns an empty result:\nMeanwhile, the globbing of Bash, Zsh, etc. finds the file using the same syntax:",
+    "detail": "[DESCRIPTION]: DuckDB's globbing implementation follows the semantics of Python's glob and not the glob used in the shell. A notable difference is the behavior of the **/ construct: **/ filename will not return a file with filename in top-level directory. For example, with a README.md file present in the directory, the following query finds it:\nHowever, the following query returns an empty result:\nMeanwhile, the globbing of Bash, Zsh, etc. finds the file using the same syntax:<sep>[DEMO]: SELECT ; SELECT ; README.md",
+    "example": [
+      "SELECT\n*\nFROM\nglob\n(\n'README.md'\n);",
+      "SELECT\n*\nFROM\nglob\n(\n'**/README.md'\n);",
+      "README.md"
+    ],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/pattern_matching.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Regular Expressions",
+    "tree": "",
+    "description": "DuckDB's regular expression support is documented on the Regular Expressions page . DuckDB supports some PostgreSQL-style operators for regular expression matching:",
+    "detail": "[DESCRIPTION]: DuckDB's regular expression support is documented on the Regular Expressions page . DuckDB supports some PostgreSQL-style operators for regular expression matching:",
+    "example": [],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/pattern_matching.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Regular Expression Syntax",
+    "tree": "",
+    "description": "DuckDB uses the RE2 library as its regular expression engine. For the regular expression syntax, see the RE2 docs .",
+    "detail": "[DESCRIPTION]: DuckDB uses the RE2 library as its regular expression engine. For the regular expression syntax, see the RE2 docs .",
+    "example": [],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/regular_expressions.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Functions",
+    "tree": "",
+    "description": "All functions accept an optional set of options .",
+    "detail": "[DESCRIPTION]: All functions accept an optional set of options .<sep>[DEMO]: SELECT",
+    "example": [
+      "SELECT\nregexp_matches\n(\n'abc'\n,\n'abc'\n);\n-- true\nSELECT\nregexp_matches\n(\n'abc'\n,\n'^abc$'\n);\n-- true\nSELECT\nregexp_matches\n(\n'abc'\n,\n'a'\n);\n-- true\nSELECT\nregexp_matches\n(\n'abc'\n,\n'^a$'\n);\n-- false\nSELECT\nregexp_matches\n(\n'abc'\n,\n'.*(b|d).*'\n);\n-- true\nSELECT\nregexp_matches\n(\n'abc'\n,\n'(b|c).*'\n);\n-- true\nSELECT\nregexp_matches\n(\n'abc'\n,\n'^(b|c).*'\n);\n-- false\nSELECT\nregexp_matches\n(\n'abc'\n,\n'(?i)A'\n);\n-- true\nSELECT\nregexp_matches\n(\n'abc'\n,\n'A'\n,\n'i'\n);\n-- true"
+    ],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/regular_expressions.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Using regexp_matches",
+    "tree": "",
+    "description": "The regexp_matches operator will be optimized to the LIKE operator when possible. To achieve best performance, the 'c' option (case-sensitive matching) should be passed if applicable. Note that by default the RE2 library doesn't match the . character to newline.",
+    "detail": "[DESCRIPTION]: The regexp_matches operator will be optimized to the LIKE operator when possible. To achieve best performance, the 'c' option (case-sensitive matching) should be passed if applicable. Note that by default the RE2 library doesn't match the . character to newline.",
+    "example": [],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/regular_expressions.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Using regexp_replace",
+    "tree": "",
+    "description": "The regexp_replace function can be used to replace the part of a string that matches the regexp pattern with a replacement string. The notation \\d (where d is a number indicating the group) can be used to refer to groups captured in the regular expression in the replacement string. Note that by default, regexp_replace only replaces the first occurrence of the regular expression. To replace all occurrences, use the global replace ( g ) flag.\nSome examples for using regexp_replace :",
+    "detail": "[DESCRIPTION]: The regexp_replace function can be used to replace the part of a string that matches the regexp pattern with a replacement string. The notation \\d (where d is a number indicating the group) can be used to refer to groups captured in the regular expression in the replacement string. Note that by default, regexp_replace only replaces the first occurrence of the regular expression. To replace all occurrences, use the global replace ( g ) flag.\nSome examples for using regexp_replace :<sep>[DEMO]: SELECT",
+    "example": [
+      "SELECT\nregexp_replace\n(\n'abc'\n,\n'(b|c)'\n,\n'X'\n);\n-- aXc\nSELECT\nregexp_replace\n(\n'abc'\n,\n'(b|c)'\n,\n'X'\n,\n'g'\n);\n-- aXX\nSELECT\nregexp_replace\n(\n'abc'\n,\n'(b|c)'\n,\n'\\1\\1\\1\\1'\n);\n-- abbbbc\nSELECT\nregexp_replace\n(\n'abc'\n,\n'(.*)c'\n,\n'\\1e'\n);\n-- abe\nSELECT\nregexp_replace\n(\n'abc'\n,\n'(a)(b)'\n,\n'\\2\\1'\n);\n-- bac"
+    ],
+    "category": "String",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/regular_expressions.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Using regexp_extract",
+    "tree": "",
+    "description": "The regexp_extract function is used to extract a part of a string that matches the regexp pattern. A specific capturing group within the pattern can be extracted using the group parameter. If group is not specified, it defaults to 0, extracting the first match with the whole pattern.\nThe regexp_extract function also supports a name_list argument, which is a LIST of strings. Using name_list , the regexp_extract will return the corresponding capture groups as fields of a STRUCT :\nIf the number of column names is less than the number of capture groups, then only the first groups are returned. If the number of column names is greater, then an error is generated.",
+    "detail": "[DESCRIPTION]: The regexp_extract function is used to extract a part of a string that matches the regexp pattern. A specific capturing group within the pattern can be extracted using the group parameter. If group is not specified, it defaults to 0, extracting the first match with the whole pattern.\nThe regexp_extract function also supports a name_list argument, which is a LIST of strings. Using name_list , the regexp_extract will return the corresponding capture groups as fields of a STRUCT :\nIf the number of column names is less than the number of capture groups, then only the first groups are returned. If the number of column names is greater, then an error is generated.<sep>[DEMO]: SELECT ; SELECT ; {'y': 2023, 'm': 04, 'd': 15}",
+    "example": [
+      "SELECT\nregexp_extract\n(\n'abc'\n,\n'.b.'\n);\n-- abc\nSELECT\nregexp_extract\n(\n'abc'\n,\n'.b.'\n,\n0\n);\n-- abc\nSELECT\nregexp_extract\n(\n'abc'\n,\n'.b.'\n,\n1\n);\n-- (empty)\nSELECT\nregexp_extract\n(\n'abc'\n,\n'([a-z])(b)'\n,\n1\n);\n-- a\nSELECT\nregexp_extract\n(\n'abc'\n,\n'([a-z])(b)'\n,\n2\n);\n-- b",
+      "SELECT\nregexp_extract\n(\n'2023-04-15'\n,\n'(\\d+)-(\\d+)-(\\d+)'\n,\n[\n'y'\n,\n'm'\n,\n'd'\n]);",
+      "{'y': 2023, 'm': 04, 'd': 15}",
+      "SELECT\nregexp_extract\n(\n'2023-04-15 07:59:56'\n,\n'^(\\d+)-(\\d+)-(\\d+) (\\d+):(\\d+):(\\d+)'\n,\n[\n'y'\n,\n'm'\n,\n'd'\n]);",
+      "SELECT\nregexp_extract\n(\n'duckdb_0_7_1'\n,\n'^(\\w+)_(\\d+)_(\\d+)'\n,\n[\n'tool'\n,\n'major'\n,\n'minor'\n,\n'fix'\n]);"
+    ],
+    "category": "String",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/regular_expressions.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Limitations",
+    "tree": "",
+    "description": "Regular expressions only support 9 capture groups: \\1 , \\2 , \\3 , …, \\9 . Capture groups with two or more digits are not supported.",
+    "detail": "[DESCRIPTION]: Regular expressions only support 9 capture groups: \\1 , \\2 , \\3 , …, \\9 . Capture groups with two or more digits are not supported.",
+    "example": [],
+    "category": "Aggregate",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/regular_expressions.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Text Functions and Operators",
+    "tree": "",
+    "description": "This section describes functions and operators for examining and manipulating STRING values .",
+    "detail": "[DESCRIPTION]: This section describes functions and operators for examining and manipulating STRING values .",
+    "example": [],
+    "category": "String",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/text.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Text Similarity Functions",
+    "tree": "",
+    "description": "These functions are used to measure the similarity of two strings using various similarity measures .",
+    "detail": "[DESCRIPTION]: These functions are used to measure the similarity of two strings using various similarity measures .",
+    "example": [],
+    "category": "String",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/text.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "fmt Syntax",
+    "tree": "",
+    "description": "The format(format, parameters...) function formats strings, loosely following the syntax of the {fmt} open-source formatting library .\nFormat without additional parameters:\nFormat a string using {}:\nFormat a string using positional arguments:",
+    "detail": "[DESCRIPTION]: The format(format, parameters...) function formats strings, loosely following the syntax of the {fmt} open-source formatting library .\nFormat without additional parameters:\nFormat a string using {}:\nFormat a string using positional arguments:<sep>[DEMO]: SELECT ; SELECT ; SELECT",
+    "example": [
+      "SELECT\nformat\n(\n'Hello world'\n);\n-- Hello world",
+      "SELECT\nformat\n(\n'The answer is {}'\n,\n42\n);\n-- The answer is 42",
+      "SELECT\nformat\n(\n'I\n''\nd rather be {1} than {0}.'\n,\n'right'\n,\n'happy'\n);\n-- I'd rather be happy than right.",
+      "SELECT\nformat\n(\n'{} + {} = {}'\n,\n3\n,\n5\n,\n3\n+\n5\n);\n-- 3 + 5 = 8",
+      "SELECT\nformat\n(\n'{} != {}'\n,\ntrue\n,\nfalse\n);\n-- true != false",
+      "SELECT\nformat\n(\n'{}'\n,\nDATE\n'1992-01-01'\n);\n-- 1992-01-01\nSELECT\nformat\n(\n'{}'\n,\nTIME\n'12:01:00'\n);\n-- 12:01:00\nSELECT\nformat\n(\n'{}'\n,\nTIMESTAMP\n'1992-01-01 12:01:00'\n);\n-- 1992-01-01 12:01:00",
+      "SELECT\nformat\n(\n'{}'\n,\nBLOB\n'\\x00hello'\n);\n-- \\x00hello",
+      "SELECT\nformat\n(\n'{:04d}'\n,\n33\n);\n-- 0033",
+      "SELECT\nformat\n(\n'{:02d}:{:02d}:{:02d} {}'\n,\n12\n,\n3\n,\n16\n,\n'AM'\n);\n-- 12:03:16 AM",
+      "SELECT\nformat\n(\n'{:x}'\n,\n123_456_789\n);\n-- 75bcd15",
+      "SELECT\nformat\n(\n'{:b}'\n,\n123_456_789\n);\n-- 111010110111100110100010101",
+      "SELECT\nformat\n(\n'{:,}'\n,\n123_456_789\n);\n-- 123,456,789\nSELECT\nformat\n(\n'{:t.}'\n,\n123_456_789\n);\n-- 123.456.789\nSELECT\nformat\n(\n'{:\n''\n}'\n,\n123_456_789\n);\n-- 123'456'789\nSELECT\nformat\n(\n'{:_}'\n,\n123_456_789\n);\n-- 123_456_789\nSELECT\nformat\n(\n'{:t }'\n,\n123_456_789\n);\n-- 123 456 789\nSELECT\nformat\n(\n'{:tX}'\n,\n123_456_789\n);\n-- 123X456X789",
+      "SELECT\nformat\n(\n'{:,f}'\n,\n123456.789\n);\n-- 123,456.78900\nSELECT\nformat\n(\n'{:,.2f}'\n,\n123456.789\n);\n-- 123,456.79\nSELECT\nformat\n(\n'{:t..2f}'\n,\n123456.789\n);\n-- 123.456,79"
+    ],
+    "category": "String",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/text.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "printf Syntax",
+    "tree": "",
+    "description": "The printf(format, parameters...) function formats strings using the printf syntax .\nFormat without additional parameters:\nFormat a string using arguments in a given order:\nFormat a string using positional arguments %position$formatter , e.g., the second parameter as a string is encoded as %2$s :",
+    "detail": "[DESCRIPTION]: The printf(format, parameters...) function formats strings using the printf syntax .\nFormat without additional parameters:\nFormat a string using arguments in a given order:\nFormat a string using positional arguments %position$formatter , e.g., the second parameter as a string is encoded as %2$s :<sep>[DEMO]: SELECT ; Hello world ; SELECT",
+    "example": [
+      "SELECT\nprintf\n(\n'Hello world'\n);",
+      "Hello world",
+      "SELECT\nprintf\n(\n'The answer to %s is %d'\n,\n'life'\n,\n42\n);",
+      "The answer to life is 42",
+      "SELECT\nprintf\n(\n'I\n''\nd rather be %2$s than %1$s.'\n,\n'right'\n,\n'happy'\n);",
+      "I'd rather be happy than right.",
+      "SELECT\nprintf\n(\n'%d + %d = %d'\n,\n3\n,\n5\n,\n3\n+\n5\n);\n-- 3 + 5 = 8",
+      "SELECT\nprintf\n(\n'%s != %s'\n,\ntrue\n,\nfalse\n);\n-- true != false",
+      "SELECT\nprintf\n(\n'%s'\n,\nDATE\n'1992-01-01'\n);\n-- 1992-01-01\nSELECT\nprintf\n(\n'%s'\n,\nTIME\n'12:01:00'\n);\n-- 12:01:00\nSELECT\nprintf\n(\n'%s'\n,\nTIMESTAMP\n'1992-01-01 12:01:00'\n);\n-- 1992-01-01 12:01:00",
+      "SELECT\nprintf\n(\n'%s'\n,\nBLOB\n'\\x00hello'\n);\n-- \\x00hello",
+      "SELECT\nprintf\n(\n'%04d'\n,\n33\n);\n-- 0033",
+      "SELECT\nprintf\n(\n'%02d:%02d:%02d %s'\n,\n12\n,\n3\n,\n16\n,\n'AM'\n);\n-- 12:03:16 AM",
+      "SELECT\nprintf\n(\n'%x'\n,\n123_456_789\n);\n-- 75bcd15",
+      "SELECT\nprintf\n(\n'%b'\n,\n123_456_789\n);\n-- 111010110111100110100010101",
+      "SELECT\nprintf\n(\n'%,d'\n,\n123_456_789\n);\n-- 123,456,789\nSELECT\nprintf\n(\n'%.d'\n,\n123_456_789\n);\n-- 123.456.789\nSELECT\nprintf\n(\n'%\n''\nd'\n,\n123_456_789\n);\n-- 123'456'789\nSELECT\nprintf\n(\n'%_d'\n,\n123_456_789\n);\n-- 123_456_789",
+      "SELECT\nprintf\n(\n'%,f'\n,\n123456.789\n);\n-- 123,456.789000\nSELECT\nprintf\n(\n'%,.2f'\n,\n123456.789\n);\n-- 123,456.79"
+    ],
+    "category": "String",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/text.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Time Operators",
+    "tree": "",
+    "description": "The table below shows the available mathematical operators for TIME types.",
+    "detail": "[DESCRIPTION]: The table below shows the available mathematical operators for TIME types.",
+    "example": [],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/time.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Time Functions",
+    "tree": "",
+    "description": "The table below shows the available scalar functions for TIME types.\nThe only date parts that are defined for times are epoch , hours , minutes , seconds , milliseconds and microseconds .",
+    "detail": "[DESCRIPTION]: The table below shows the available scalar functions for TIME types.\nThe only date parts that are defined for times are epoch , hours , minutes , seconds , milliseconds and microseconds .",
+    "example": [],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/time.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Timestamp Operators",
+    "tree": "",
+    "description": "The table below shows the available mathematical operators for TIMESTAMP types.\nAdding to or subtracting from infinite values produces the same infinite value.",
+    "detail": "[DESCRIPTION]: The table below shows the available mathematical operators for TIMESTAMP types.\nAdding to or subtracting from infinite values produces the same infinite value.",
+    "example": [],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/timestamp.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Scalar Timestamp Functions",
+    "tree": "",
+    "description": "The table below shows the available scalar functions for TIMESTAMP values.\nThere are also dedicated extraction functions to get the subfields .\nFunctions applied to infinite dates will either return the same infinite dates (e.g., greatest ) or NULL (e.g., date_part ) depending on what “makes sense”. In general, if the function needs to examine the parts of the infinite date, the result will be NULL .",
+    "detail": "[DESCRIPTION]: The table below shows the available scalar functions for TIMESTAMP values.\nThere are also dedicated extraction functions to get the subfields .\nFunctions applied to infinite dates will either return the same infinite dates (e.g., greatest ) or NULL (e.g., date_part ) depending on what “makes sense”. In general, if the function needs to examine the parts of the infinite date, the result will be NULL .",
+    "example": [],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/timestamp.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Timestamp Table Functions",
+    "tree": "",
+    "description": "The table below shows the available table functions for TIMESTAMP types.",
+    "detail": "[DESCRIPTION]: The table below shows the available table functions for TIMESTAMP types.",
+    "example": [],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/timestamp.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Built-In Timestamp with Time Zone Functions",
+    "tree": "",
+    "description": "The table below shows the available scalar functions for TIMESTAMPTZ values. Since these functions do not involve binning or display, they are always available.",
+    "detail": "[DESCRIPTION]: The table below shows the available scalar functions for TIMESTAMPTZ values. Since these functions do not involve binning or display, they are always available.",
+    "example": [],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/timestamptz.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Timestamp with Time Zone Strings",
+    "tree": "",
+    "description": "With no time zone extension loaded, TIMESTAMPTZ values will be cast to and from strings using offset notation. This will let you specify an instant correctly without access to time zone information. For portability, TIMESTAMPTZ values will always be displayed using GMT offsets:\nIf a time zone extension such as ICU is loaded, then a time zone can be parsed from a string and cast to a representation in the local time zone:",
+    "detail": "[DESCRIPTION]: With no time zone extension loaded, TIMESTAMPTZ values will be cast to and from strings using offset notation. This will let you specify an instant correctly without access to time zone information. For portability, TIMESTAMPTZ values will always be displayed using GMT offsets:\nIf a time zone extension such as ICU is loaded, then a time zone can be parsed from a string and cast to a representation in the local time zone:<sep>[DEMO]: SELECT ; 2022-10-08 20:13:34+00 ; SELECT",
+    "example": [
+      "SELECT\n'2022-10-08 13:13:34-07'\n::\nTIMESTAMPTZ\n;",
+      "2022-10-08 20:13:34+00",
+      "SELECT\n'2022-10-08 13:13:34 Europe/Amsterdam'\n::\nTIMESTAMPTZ\n::\nVARCHAR\n;"
+    ],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/timestamptz.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "ICU Timestamp with Time Zone Operators",
+    "tree": "",
+    "description": "The table below shows the available mathematical operators for TIMESTAMP WITH TIME ZONE values provided by the ICU extension.\nAdding to or subtracting from infinite values produces the same infinite value.",
+    "detail": "[DESCRIPTION]: The table below shows the available mathematical operators for TIMESTAMP WITH TIME ZONE values provided by the ICU extension.\nAdding to or subtracting from infinite values produces the same infinite value.",
+    "example": [],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/timestamptz.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "ICU Timestamp with Time Zone Functions",
+    "tree": "",
+    "description": "The table below shows the ICU provided scalar functions for TIMESTAMP WITH TIME ZONE values.",
+    "detail": "[DESCRIPTION]: The table below shows the ICU provided scalar functions for TIMESTAMP WITH TIME ZONE values.",
+    "example": [],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/timestamptz.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "ICU Timestamp Table Functions",
+    "tree": "",
+    "description": "The table below shows the available table functions for TIMESTAMP WITH TIME ZONE types.",
+    "detail": "[DESCRIPTION]: The table below shows the available table functions for TIMESTAMP WITH TIME ZONE types.",
+    "example": [],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/timestamptz.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "ICU Timestamp Without Time Zone Functions",
+    "tree": "",
+    "description": "The table below shows the ICU provided scalar functions that operate on plain TIMESTAMP values. These functions assume that the TIMESTAMP is a “local timestamp”.\nA local timestamp is effectively a way of encoding the part values from a time zone into a single value. They should be used with caution because the produced values can contain gaps and ambiguities thanks to daylight savings time. Often the same functionality can be implemented more reliably using the struct variant of the date_part function.",
+    "detail": "[DESCRIPTION]: The table below shows the ICU provided scalar functions that operate on plain TIMESTAMP values. These functions assume that the TIMESTAMP is a “local timestamp”.\nA local timestamp is effectively a way of encoding the part values from a time zone into a single value. They should be used with caution because the produced values can contain gaps and ambiguities thanks to daylight savings time. Often the same functionality can be implemented more reliably using the struct variant of the date_part function.",
+    "example": [],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/timestamptz.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "At Time Zone",
+    "tree": "",
+    "description": "The AT TIME ZONE syntax is syntactic sugar for the (two argument) timezone function listed above:\nNote that numeric timezones are not allowed:",
+    "detail": "[DESCRIPTION]: The AT TIME ZONE syntax is syntactic sugar for the (two argument) timezone function listed above:\nNote that numeric timezones are not allowed:<sep>[DEMO]: SELECT ; 2001-02-16 19:38:40-08 ; SELECT",
+    "example": [
+      "SELECT\nTIMESTAMP\n'2001-02-16 20:38:40'\nAT\nTIME\nZONE\n'America/Denver'\nAS\nts\n;",
+      "2001-02-16 19:38:40-08",
+      "SELECT\nTIMESTAMP\nWITH\nTIME\nZONE\n'2001-02-16 20:38:40-05'\nAT\nTIME\nZONE\n'America/Denver'\nAS\nts\n;",
+      "2001-02-16 18:38:40",
+      "SELECT\nTIMESTAMP\n'2001-02-16 20:38:40-05'\nAT\nTIME\nZONE\n'0200'\nAS\nts\n;"
+    ],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/timestamptz.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Infinities",
+    "tree": "",
+    "description": "Functions applied to infinite dates will either return the same infinite dates (e.g., greatest ) or NULL (e.g., date_part ) depending on what “makes sense”. In general, if the function needs to examine the parts of the infinite temporal value, the result will be NULL .",
+    "detail": "[DESCRIPTION]: Functions applied to infinite dates will either return the same infinite dates (e.g., greatest ) or NULL (e.g., date_part ) depending on what “makes sense”. In general, if the function needs to examine the parts of the infinite temporal value, the result will be NULL .",
+    "example": [],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/timestamptz.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Calendars",
+    "tree": "",
+    "description": "The ICU extension also supports non-Gregorian calendars . If such a calendar is current, then the display and binning operations will use that calendar.",
+    "detail": "[DESCRIPTION]: The ICU extension also supports non-Gregorian calendars . If such a calendar is current, then the display and binning operations will use that calendar.",
+    "example": [],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/timestamptz.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Scalar Utility Functions",
+    "tree": "",
+    "description": "The functions below are difficult to categorize into specific function types and are broadly useful.",
+    "detail": "[DESCRIPTION]: The functions below are difficult to categorize into specific function types and are broadly useful.",
+    "example": [],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/utility.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Utility Table Functions",
+    "tree": "",
+    "description": "A table function is used in place of a table in a FROM clause.",
+    "detail": "[DESCRIPTION]: A table function is used in place of a table in a FROM clause.",
+    "example": [],
+    "category": "General",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/utility.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Examples",
+    "tree": "",
+    "description": "Generate a row_number column to enumerate rows:\nGenerate a row_number column to enumerate rows, ordered by time :\nGenerate a row_number column to enumerate rows, ordered by time and partitioned by region :\nCompute the difference between the current and the previous-by- time amount :\nCompute the percentage of the total amount of sales per region for each row:",
+    "detail": "[DESCRIPTION]: Generate a row_number column to enumerate rows:\nGenerate a row_number column to enumerate rows, ordered by time :\nGenerate a row_number column to enumerate rows, ordered by time and partitioned by region :\nCompute the difference between the current and the previous-by- time amount :\nCompute the percentage of the total amount of sales per region for each row:<sep>[DEMO]: SELECT ; SELECT ; SELECT",
+    "example": [
+      "SELECT\nrow_number\n()\nOVER\n()\nFROM\nsales\n;",
+      "SELECT\nrow_number\n()\nOVER\n(\nORDER\nBY\ntime\n)\nFROM\nsales\n;",
+      "SELECT\nrow_number\n()\nOVER\n(\nPARTITION\nBY\nregion\nORDER\nBY\ntime\n)\nFROM\nsales\n;",
+      "SELECT\namount\n-\nlag\n(\namount\n)\nOVER\n(\nORDER\nBY\ntime\n)\nFROM\nsales\n;",
+      "SELECT\namount\n/\nsum\n(\namount\n)\nOVER\n(\nPARTITION\nBY\nregion\n)\nFROM\nsales\n;"
+    ],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/window_functions.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Syntax",
+    "tree": "",
+    "description": "Window functions can only be used in the SELECT clause. To share OVER specifications between functions, use the statement's WINDOW clause and use the OVER window_name syntax.",
+    "detail": "[DESCRIPTION]: Window functions can only be used in the SELECT clause. To share OVER specifications between functions, use the statement's WINDOW clause and use the OVER window_name syntax.",
+    "example": [],
+    "category": "Window",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/window_functions.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "General-Purpose Window Functions",
+    "tree": "",
+    "description": "The table below shows the available general window functions.",
+    "detail": "[DESCRIPTION]: The table below shows the available general window functions.",
+    "example": [],
+    "category": "Window",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/window_functions.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Aggregate Window Functions",
+    "tree": "",
+    "description": "All aggregate functions can be used in a windowing context, including the optional FILTER clause . The first and last aggregate functions are shadowed by the respective general-purpose window functions, with the minor consequence that the FILTER clause is not available for these but IGNORE NULLS is.",
+    "detail": "[DESCRIPTION]: All aggregate functions can be used in a windowing context, including the optional FILTER clause . The first and last aggregate functions are shadowed by the respective general-purpose window functions, with the minor consequence that the FILTER clause is not available for these but IGNORE NULLS is.",
+    "example": [],
+    "category": "Aggregate",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/window_functions.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "DISTINCT Arguments",
+    "tree": "",
+    "description": "All aggregate window functions support using a DISTINCT clause for the arguments. When the DISTINCT clause is provided, only distinct values are considered in the computation of the aggregate. This is typically used in combination with the COUNT aggregate to get the number of distinct elements; but it can be used together with any aggregate function in the system. There are some aggregates that are insensitive to duplicate values (e.g., min , max ) and for them this clause is parsed and ignored.",
+    "detail": "[DESCRIPTION]: All aggregate window functions support using a DISTINCT clause for the arguments. When the DISTINCT clause is provided, only distinct values are considered in the computation of the aggregate. This is typically used in combination with the COUNT aggregate to get the number of distinct elements; but it can be used together with any aggregate function in the system. There are some aggregates that are insensitive to duplicate values (e.g., min , max ) and for them this clause is parsed and ignored.",
+    "example": [],
+    "category": "Aggregate",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/window_functions.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "ORDER BY Arguments",
+    "tree": "",
+    "description": "All aggregate window functions support using an ORDER BY argument clause that is different from the window ordering. When the ORDER BY argument clause is provided, the values being aggregated are sorted before applying the function. Usually this is not important, but there are some order-sensitive aggregates that can have indeterminate results (e.g., mode , list and string_agg ). These can be made deterministic by ordering the arguments. For order-insensitive aggregates, this clause is parsed and ignored.\nThe SQL standard does not provide for using ORDER BY with general-purpose window functions, but we have extended all of these functions (except dense_rank ) to accept this syntax and use framing to restrict the range that the secondary ordering applies to.\nNote that there is no comma separating the arguments from the ORDER BY clause.",
+    "detail": "[DESCRIPTION]: All aggregate window functions support using an ORDER BY argument clause that is different from the window ordering. When the ORDER BY argument clause is provided, the values being aggregated are sorted before applying the function. Usually this is not important, but there are some order-sensitive aggregates that can have indeterminate results (e.g., mode , list and string_agg ). These can be made deterministic by ordering the arguments. For order-insensitive aggregates, this clause is parsed and ignored.\nThe SQL standard does not provide for using ORDER BY with general-purpose window functions, but we have extended all of these functions (except dense_rank ) to accept this syntax and use framing to restrict the range that the secondary ordering applies to.\nNote that there is no comma separating the arguments from the ORDER BY clause.",
+    "example": [],
+    "category": "String",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/window_functions.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Nulls",
+    "tree": "",
+    "description": "All general-purpose window functions that accept IGNORE NULLS respect nulls by default. This default behavior can optionally be made explicit via RESPECT NULLS .\nIn contrast, all aggregate window functions (except for list and its aliases, which can be made to ignore nulls via a FILTER ) ignore nulls and do not accept RESPECT NULLS . For example, sum(column) OVER (ORDER BY time) AS cumulativeColumn computes a cumulative sum where rows with a NULL value of column have the same value of cumulativeColumn as the row that precedes them.",
+    "detail": "[DESCRIPTION]: All general-purpose window functions that accept IGNORE NULLS respect nulls by default. This default behavior can optionally be made explicit via RESPECT NULLS .\nIn contrast, all aggregate window functions (except for list and its aliases, which can be made to ignore nulls via a FILTER ) ignore nulls and do not accept RESPECT NULLS . For example, sum(column) OVER (ORDER BY time) AS cumulativeColumn computes a cumulative sum where rows with a NULL value of column have the same value of cumulativeColumn as the row that precedes them.",
+    "example": [],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/window_functions.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Partition and Ordering",
+    "tree": "",
+    "description": "Partitioning breaks the relation up into independent, unrelated pieces. Partitioning is optional, and if none is specified then the entire relation is treated as a single partition. Window functions cannot access values outside of the partition containing the row they are being evaluated at.\nOrdering is also optional, but without it the results of general-purpose window functions and order-sensitive aggregate functions , and the order of framing are not well-defined. Each partition is ordered using the same ordering clause.\nHere is a table of power generation data, available as a CSV file ( power-plant-generation-history.csv ). To load the data, run:\nAfter partitioning by plant and ordering by date, it will have this layout:\nIn what follows, we shall use this table (or small sections of it) to illustrate various pieces of window function evaluation.\nThe simplest window function is row_number() . This function just computes the 1-based row number within the partition using the query:\nThe result will be the following:\nNote that even though the function is computed with an ORDER BY clause, the result does not have to be sorted, so the SELECT also needs to be explicitly sorted if that is desired.",
+    "detail": "[DESCRIPTION]: Partitioning breaks the relation up into independent, unrelated pieces. Partitioning is optional, and if none is specified then the entire relation is treated as a single partition. Window functions cannot access values outside of the partition containing the row they are being evaluated at.\nOrdering is also optional, but without it the results of general-purpose window functions and order-sensitive aggregate functions , and the order of framing are not well-defined. Each partition is ordered using the same ordering clause.\nHere is a table of power generation data, available as a CSV file ( power-plant-generation-history.csv ). To load the data, run:\nAfter partitioning by plant and ordering by date, it will have this layout:\nIn what follows, we shall use this table (or small sections of it) to illustrate various pieces of window function evaluation.\nThe simplest window function is row_number() . This function just computes the 1-based row number within the partition using the query:\nThe result will be the following:\nNote that even though the function is computed with an ORDER BY clause, the result does not have to be sorted, so the SELECT also needs to be explicitly sorted if that is desired.<sep>[DEMO]: SELECT",
+    "example": [
+      "SELECT\n\"Plant\"\n,\n\"Date\"\n,\nrow_number\n()\nOVER\n(\nPARTITION\nBY\n\"Plant\"\nORDER\nBY\n\"Date\"\n)\nAS\n\"Row\"\nFROM\n\"Generation History\"\nORDER\nBY\n1\n,\n2\n;"
+    ],
+    "category": "Date/Time",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/window_functions.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Framing",
+    "tree": "",
+    "description": "Framing specifies a set of rows relative to each row where the function is evaluated. The distance from the current row is given as an expression either PRECEDING or FOLLOWING the current row in the order specified by the ORDER BY clause in the OVER specification. This distance can either be specified as an integral number of ROWS or GROUPS , or as a RANGE delta expression. It is invalid for a frame to start after it ends. For a RANGE specification, there must be only one ordering expression and it must support subtraction unless only the sentinel boundary values UNBOUNDED PRECEDING / UNBOUNDED FOLLOWING / CURRENT ROW are used. Using the EXCLUDE clause , rows comparing equal to the current row in the specified ordering expression (so-called peers) can be excluded from the frame.\nThe default frame is unbounded (i.e., the entire partition) when no ORDER BY clause is present and RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW when an ORDER BY clause is present. By default, the CURRENT ROW boundary value (but not the CURRENT ROW in the EXCLUDE clause) means the current row and all its peers when RANGE or GROUP framing are used but it means only the current row when ROWS framing is used.",
+    "detail": "[DESCRIPTION]: Framing specifies a set of rows relative to each row where the function is evaluated. The distance from the current row is given as an expression either PRECEDING or FOLLOWING the current row in the order specified by the ORDER BY clause in the OVER specification. This distance can either be specified as an integral number of ROWS or GROUPS , or as a RANGE delta expression. It is invalid for a frame to start after it ends. For a RANGE specification, there must be only one ordering expression and it must support subtraction unless only the sentinel boundary values UNBOUNDED PRECEDING / UNBOUNDED FOLLOWING / CURRENT ROW are used. Using the EXCLUDE clause , rows comparing equal to the current row in the specified ordering expression (so-called peers) can be excluded from the frame.\nThe default frame is unbounded (i.e., the entire partition) when no ORDER BY clause is present and RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW when an ORDER BY clause is present. By default, the CURRENT ROW boundary value (but not the CURRENT ROW in the EXCLUDE clause) means the current row and all its peers when RANGE or GROUP framing are used but it means only the current row when ROWS framing is used.<sep>[DEMO]: SELECT ; SELECT ; SELECT",
+    "example": [
+      "SELECT\npoints\n,\nsum\n(\npoints\n)\nOVER\n(\nROWS\nBETWEEN\n1\nPRECEDING\nAND\n1\nFOLLOWING\n)\nAS\nwe\nFROM\nresults\n;",
+      "SELECT\n\"Plant\"\n,\n\"Date\"\n,\navg\n(\n\"MWh\"\n)\nOVER\n(\nPARTITION\nBY\n\"Plant\"\nORDER\nBY\n\"Date\"\nASC\nRANGE\nBETWEEN\nINTERVAL\n3\nDAYS\nPRECEDING\nAND\nINTERVAL\n3\nDAYS\nFOLLOWING\n)\nAS\n\"MWh 7-day Moving Average\"\nFROM\n\"Generation History\"\nORDER\nBY\n1\n,\n2\n;",
+      "SELECT\n\"Date\"\n,\n\"Plant\"\n,\navg\n(\n\"MWh\"\n)\nOVER\n(\nORDER\nBY\n\"Date\"\nASC\nGROUPS\nBETWEEN\n3\nPRECEDING\nAND\n3\nFOLLOWING\n)\nAS\n\"MWh 7-day Moving Average\"\nFROM\n\"Generation History\"\nORDER\nBY\n1\n,\n2\n;",
+      "SELECT\nevent\n,\ndate\n,\nathlete\n,\navg\n(\ntime\n)\nOVER\nw\nAS\nrecent\n,\nFROM\nresults\nWINDOW\nw\nAS\n(\nPARTITION\nBY\nevent\nORDER\nBY\ndate\nRANGE\nBETWEEN\nINTERVAL\n10\nDAYS\nPRECEDING\nAND\nINTERVAL\n10\nDAYS\nFOLLOWING\nEXCLUDE\nCURRENT\nROW\n)\nORDER\nBY\nevent\n,\ndate\n,\nathlete\n;"
+    ],
+    "category": "Aggregate",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/window_functions.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "WINDOW Clauses",
+    "tree": "",
+    "description": "Multiple different OVER clauses can be specified in the same SELECT , and each will be computed separately. Often, however, we want to use the same layout for multiple window functions. The WINDOW clause can be used to define a named window that can be shared between multiple window functions:\nThe three window functions will also share the data layout, which will improve performance.\nMultiple windows can be defined in the same WINDOW clause by comma-separating them:\nThe queries above do not use a number of clauses commonly found in select statements, like WHERE , GROUP BY , etc. For more complex queries you can find where WINDOW clauses fall in the canonical order of the SELECT statement .",
+    "detail": "[DESCRIPTION]: Multiple different OVER clauses can be specified in the same SELECT , and each will be computed separately. Often, however, we want to use the same layout for multiple window functions. The WINDOW clause can be used to define a named window that can be shared between multiple window functions:\nThe three window functions will also share the data layout, which will improve performance.\nMultiple windows can be defined in the same WINDOW clause by comma-separating them:\nThe queries above do not use a number of clauses commonly found in select statements, like WHERE , GROUP BY , etc. For more complex queries you can find where WINDOW clauses fall in the canonical order of the SELECT statement .<sep>[DEMO]: SELECT ; SELECT",
+    "example": [
+      "SELECT\n\"Plant\"\n,\n\"Date\"\n,\nmin\n(\n\"MWh\"\n)\nOVER\nseven\nAS\n\"MWh 7-day Moving Minimum\"\n,\navg\n(\n\"MWh\"\n)\nOVER\nseven\nAS\n\"MWh 7-day Moving Average\"\n,\nmax\n(\n\"MWh\"\n)\nOVER\nseven\nAS\n\"MWh 7-day Moving Maximum\"\nFROM\n\"Generation History\"\nWINDOW\nseven\nAS\n(\nPARTITION\nBY\n\"Plant\"\nORDER\nBY\n\"Date\"\nASC\nRANGE\nBETWEEN\nINTERVAL\n3\nDAYS\nPRECEDING\nAND\nINTERVAL\n3\nDAYS\nFOLLOWING\n)\nORDER\nBY\n1\n,\n2\n;",
+      "SELECT\n\"Plant\"\n,\n\"Date\"\n,\nmin\n(\n\"MWh\"\n)\nOVER\nseven\nAS\n\"MWh 7-day Moving Minimum\"\n,\navg\n(\n\"MWh\"\n)\nOVER\nseven\nAS\n\"MWh 7-day Moving Average\"\n,\nmax\n(\n\"MWh\"\n)\nOVER\nseven\nAS\n\"MWh 7-day Moving Maximum\"\n,\nmin\n(\n\"MWh\"\n)\nOVER\nthree\nAS\n\"MWh 3-day Moving Minimum\"\n,\navg\n(\n\"MWh\"\n)\nOVER\nthree\nAS\n\"MWh 3-day Moving Average\"\n,\nmax\n(\n\"MWh\"\n)\nOVER\nthree\nAS\n\"MWh 3-day Moving Maximum\"\nFROM\n\"Generation History\"\nWINDOW\nseven\nAS\n(\nPARTITION\nBY\n\"Plant\"\nORDER\nBY\n\"Date\"\nASC\nRANGE\nBETWEEN\nINTERVAL\n3\nDAYS\nPRECEDING\nAND\nINTERVAL\n3\nDAYS\nFOLLOWING\n),\nthree\nAS\n(\nPARTITION\nBY\n\"Plant\"\nORDER\nBY\n\"Date\"\nASC\nRANGE\nBETWEEN\nINTERVAL\n1\nDAYS\nPRECEDING\nAND\nINTERVAL\n1\nDAYS\nFOLLOWING\n)\nORDER\nBY\n1\n,\n2\n;"
+    ],
+    "category": "Aggregate",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/window_functions.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Filtering the Results of Window Functions Using QUALIFY",
+    "tree": "",
+    "description": "Window functions are executed after the WHERE and HAVING clauses have been already evaluated, so it's not possible to use these clauses to filter the results of window functions The QUALIFY clause avoids the need for a subquery or WITH clause to perform this filtering.",
+    "detail": "[DESCRIPTION]: Window functions are executed after the WHERE and HAVING clauses have been already evaluated, so it's not possible to use these clauses to filter the results of window functions The QUALIFY clause avoids the need for a subquery or WITH clause to perform this filtering.",
+    "example": [],
+    "category": "Window",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/window_functions.html"
+    ]
+  },
+  {
+    "type": "function",
+    "keyword": "Box and Whisker Queries",
+    "tree": "",
+    "description": "All aggregates can be used as windowing functions, including the complex statistical functions. These function implementations have been optimized for windowing, and we can use the window syntax to write queries that generate the data for moving box-and-whisker plots:",
+    "detail": "[DESCRIPTION]: All aggregates can be used as windowing functions, including the complex statistical functions. These function implementations have been optimized for windowing, and we can use the window syntax to write queries that generate the data for moving box-and-whisker plots:<sep>[DEMO]: SELECT",
+    "example": [
+      "SELECT\n\"Plant\"\n,\n\"Date\"\n,\nmin\n(\n\"MWh\"\n)\nOVER\nseven\nAS\n\"MWh 7-day Moving Minimum\"\n,\nquantile_cont\n(\n\"MWh\"\n,\n[\n0.25\n,\n0.5\n,\n0.75\n])\nOVER\nseven\nAS\n\"MWh 7-day Moving IQR\"\n,\nmax\n(\n\"MWh\"\n)\nOVER\nseven\nAS\n\"MWh 7-day Moving Maximum\"\n,\nFROM\n\"Generation History\"\nWINDOW\nseven\nAS\n(\nPARTITION\nBY\n\"Plant\"\nORDER\nBY\n\"Date\"\nASC\nRANGE\nBETWEEN\nINTERVAL\n3\nDAYS\nPRECEDING\nAND\nINTERVAL\n3\nDAYS\nFOLLOWING\n)\nORDER\nBY\n1\n,\n2\n;"
+    ],
+    "category": "Aggregate",
+    "link": [
+      "https://duckdb.org/docs/stable/sql/functions/window_functions.html"
+    ]
+  }
+]
